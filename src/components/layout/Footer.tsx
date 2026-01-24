@@ -7,7 +7,6 @@ import {
   MapPin,
   Phone,
   Mail,
-  Sparkles,
 } from "lucide-react";
 
 const footerLinks = {

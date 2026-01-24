@@ -43,7 +43,10 @@ export default function BookingSuccessPage() {
     // Get booking data from localStorage
     const savedBooking = localStorage.getItem("lastBooking");
     if (savedBooking) {
-      setBookingData(JSON.parse(savedBooking));
+      const parsed = JSON.parse(savedBooking);
+      React.startTransition(() => {
+        setBookingData(parsed);
+      });
     } else {
       // Redirect to booking if no data
       router.push("/booking");
