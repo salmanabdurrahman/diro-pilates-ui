@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Diro Pilates UI
 
-## Getting Started
+Aplikasi booking untuk studio pilates yang dibangun dengan Next.js 16 dan React 19.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework**: Next.js 16.1.4
+- **UI Library**: React 19
+- **Styling**: Tailwind CSS 4
+- **Icons**: Lucide React
+- **Date Utilities**: date-fns
+- **Notifications**: React Hot Toast
+
+## Struktur Folder
+
+```
+src/
+├── app/
+│   ├── booking/         # Halaman booking kelas
+│   ├── layout.tsx       # Layout utama aplikasi
+│   └── page.tsx         # Landing page
+├── components/
+│   ├── booking/         # Komponen untuk fitur booking
+│   ├── layout/          # Header, Footer
+│   ├── section/         # Section landing page (Hero, Features, dll)
+│   └── ui/              # Komponen UI reusable (Button, Input, dll)
+├── data/                # Data statis
+└── lib/                 # Utility functions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cara Menjalankan
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prasyarat
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js 18+
+- pnpm
 
-## Learn More
+### Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. Clone repository ini
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
+3. Copy file environment:
+   ```bash
+   cp .env.example .env
+   ```
+4. Sesuaikan `NEXT_PUBLIC_API_URL` di `.env` jika diperlukan
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm dev
+```
 
-## Deploy on Vercel
+Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Production Build
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm build
+pnpm start
+```
+
+## Environment Variables
+
+| Variable              | Deskripsi       | Default                     |
+| --------------------- | --------------- | --------------------------- |
+| `NEXT_PUBLIC_API_URL` | URL backend API | `http://localhost:8080/api` |
+
+## Scripts
+
+| Script       | Deskripsi                      |
+| ------------ | ------------------------------ |
+| `pnpm dev`   | Menjalankan development server |
+| `pnpm build` | Build untuk production         |
+| `pnpm start` | Menjalankan production server  |
+| `pnpm lint`  | Menjalankan ESLint             |
